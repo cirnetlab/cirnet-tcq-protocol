@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/cirnetlab/cirnet-tcq-protocol"
+	quic "github.com/cirnetlab/cirnet-tcq-protocol"
 	"github.com/cirnetlab/cirnet-tcq-protocol/internal/handshake"
 	"github.com/cirnetlab/cirnet-tcq-protocol/internal/protocol"
 	"github.com/cirnetlab/cirnet-tcq-protocol/qlog"

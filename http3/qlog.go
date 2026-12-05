@@ -4,11 +4,10 @@ import (
 	"errors"
 	"slices"
 
-	"github.com/cirnetlab/cirnet-tcq-protocol"
+	qpack "github.com/cirnetlab/cirnet-qpack"
+	quic "github.com/cirnetlab/cirnet-tcq-protocol"
 	"github.com/cirnetlab/cirnet-tcq-protocol/http3/qlog"
 	"github.com/cirnetlab/cirnet-tcq-protocol/qlogwriter"
-
-	"github.com/cirnetlab/cirnet-qpack"
 )
 
 func maybeQlogInvalidHeadersFrame(qlogger qlogwriter.Recorder, streamID quic.StreamID, l uint64) {

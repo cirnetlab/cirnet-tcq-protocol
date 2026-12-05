@@ -13,8 +13,8 @@ import (
 
 	"golang.org/x/net/http/httpguts"
 
-	"github.com/cirnetlab/cirnet-qpack"
-	"github.com/cirnetlab/cirnet-tcq-protocol"
+	qpack "github.com/cirnetlab/cirnet-qpack"
+	quic "github.com/cirnetlab/cirnet-tcq-protocol"
 	"github.com/cirnetlab/cirnet-tcq-protocol/http3/qlog"
 	"github.com/cirnetlab/cirnet-tcq-protocol/qlogwriter"
 )

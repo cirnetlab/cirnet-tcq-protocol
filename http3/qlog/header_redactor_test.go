@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/cirnetlab/cirnet-tcq-protocol"
+	quic "github.com/cirnetlab/cirnet-tcq-protocol"
 	quicqlog "github.com/cirnetlab/cirnet-tcq-protocol/qlog"
 	"github.com/cirnetlab/cirnet-tcq-protocol/qlogwriter"
 	"github.com/cirnetlab/cirnet-tcq-protocol/testutils/events"

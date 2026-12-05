@@ -3,7 +3,7 @@ package http3
 import (
 	"fmt"
 
-	"github.com/cirnetlab/cirnet-tcq-protocol"
+	quic "github.com/cirnetlab/cirnet-tcq-protocol"
 )
 
 type ErrCode quic.ApplicationErrorCode

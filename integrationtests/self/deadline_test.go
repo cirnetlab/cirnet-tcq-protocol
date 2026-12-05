@@ -9,8 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/cirnetlab/cirnet-tcq-protocol"
-
+	quic "github.com/cirnetlab/cirnet-tcq-protocol"
 	"github.com/stretchr/testify/require"
 )
 

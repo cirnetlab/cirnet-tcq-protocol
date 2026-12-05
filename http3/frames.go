@@ -7,7 +7,7 @@ import (
 	"io"
 	"maps"
 
-	"github.com/cirnetlab/cirnet-tcq-protocol"
+	quic "github.com/cirnetlab/cirnet-tcq-protocol"
 	"github.com/cirnetlab/cirnet-tcq-protocol/http3/qlog"
 	"github.com/cirnetlab/cirnet-tcq-protocol/qlogwriter"
 	"github.com/cirnetlab/cirnet-tcq-protocol/quicvarint"

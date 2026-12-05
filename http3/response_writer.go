@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/cirnetlab/cirnet-qpack"
+	qpack "github.com/cirnetlab/cirnet-qpack"
 	"github.com/cirnetlab/cirnet-tcq-protocol/http3/qlog"
 
 	"golang.org/x/net/http/httpguts"

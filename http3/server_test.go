@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/cirnetlab/cirnet-tcq-protocol"
+	quic "github.com/cirnetlab/cirnet-tcq-protocol"
 	"github.com/cirnetlab/cirnet-tcq-protocol/http3/internal/testdata"
 	"github.com/cirnetlab/cirnet-tcq-protocol/http3/qlog"
 	"github.com/cirnetlab/cirnet-tcq-protocol/qlogwriter"
