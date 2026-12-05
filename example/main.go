@@ -15,7 +15,7 @@ import (
 
 	_ "net/http/pprof"
 
-	"github.com/cirnetlab/cirnet-tcq-protocol"
+	quic "github.com/cirnetlab/cirnet-tcq-protocol"
 	"github.com/cirnetlab/cirnet-tcq-protocol/http3"
 	"github.com/cirnetlab/cirnet-tcq-protocol/internal/testdata"
 	"github.com/cirnetlab/cirnet-tcq-protocol/qlog"

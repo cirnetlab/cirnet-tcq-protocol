@@ -3,7 +3,7 @@ package qlog
 import (
 	"time"
 
-	"github.com/cirnetlab/cirnet-tcq-protocol"
+	quic "github.com/cirnetlab/cirnet-tcq-protocol"
 	"github.com/cirnetlab/cirnet-tcq-protocol/qlogwriter"
 	"github.com/cirnetlab/cirnet-tcq-protocol/qlogwriter/jsontext"
 )

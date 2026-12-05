@@ -4,7 +4,7 @@ import (
 	"encoding/hex"
 	"unicode/utf8"
 
-	"github.com/cirnetlab/cirnet-tcq-protocol"
+	quic "github.com/cirnetlab/cirnet-tcq-protocol"
 	"github.com/cirnetlab/cirnet-tcq-protocol/qlogwriter/jsontext"
 )
 

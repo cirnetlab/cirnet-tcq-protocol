@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/cirnetlab/cirnet-tcq-protocol"
+	quic "github.com/cirnetlab/cirnet-tcq-protocol"
 	"github.com/cirnetlab/cirnet-tcq-protocol/http3"
 	"github.com/cirnetlab/cirnet-tcq-protocol/internal/qtls"
 	"github.com/cirnetlab/cirnet-tcq-protocol/interop/http09"

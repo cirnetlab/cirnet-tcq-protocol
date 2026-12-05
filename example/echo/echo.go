@@ -11,7 +11,7 @@ import (
 	"log"
 	"math/big"
 
-	"github.com/cirnetlab/cirnet-tcq-protocol"
+	quic "github.com/cirnetlab/cirnet-tcq-protocol"
 )
 
 const addr = "localhost:4242"
