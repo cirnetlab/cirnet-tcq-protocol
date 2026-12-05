@@ -6,7 +6,8 @@
 
 ![GitHub repo size](https://img.shields.io/github/repo-size/cirnetlab/cirnet-tcq-protocol)
 [![PkgGoDev](https://pkg.go.dev/badge/github.com/TCQ-Network-Protocol/TCQ_PROTOCOL)](https://pkg.go.dev/github.com/TCQ-Network-Protocol/TCQ_PROTOCOL)
-<!-- [![Code Coverage](https://codecov.io/gh/TCQ-Network-Protocol/TCQ_PROTOCOL/graph/badge.svg?token=7G61KIIH34)](https://codecov.io/gh/TCQ-Network-Protocol/TCQ_PROTOCOL) -->
+[![codecov](https://codecov.io/gh/cirnetlab/cirnet-tcq-protocol/graph/badge.svg?token=82JFV5AZZI)](https://codecov.io/gh/cirnetlab/cirnet-tcq-protocol)
+
 
 TCQ is an implementation of the QUIC protocol but adds several features that allow for bandwidth optimization, processing flow optimization, CPU optimization, and data compression. ([RFC 9000](https://datatracker.ietf.org/doc/html/rfc9000), [RFC 9001](https://datatracker.ietf.org/doc/html/rfc9001), [RFC 9002](https://datatracker.ietf.org/doc/html/rfc9002)) in Go. It has support for HTTP/3 ([RFC 9114](https://datatracker.ietf.org/doc/html/rfc9114)), including QPACK ([RFC 9204](https://datatracker.ietf.org/doc/html/rfc9204)) and HTTP Datagrams ([RFC 9297](https://datatracker.ietf.org/doc/html/rfc9297)).
 
