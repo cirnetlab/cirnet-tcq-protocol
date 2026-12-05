@@ -5,7 +5,6 @@
 # cirnet-tcq-protocol (Thread Controlled Quick)
 
 ![GitHub repo size](https://img.shields.io/github/repo-size/cirnetlab/cirnet-tcq-protocol)
-[![PkgGoDev](https://pkg.go.dev/badge/github.com/TCQ-Network-Protocol/TCQ_PROTOCOL)](https://pkg.go.dev/github.com/TCQ-Network-Protocol/TCQ_PROTOCOL)
 [![codecov](https://codecov.io/gh/cirnetlab/cirnet-tcq-protocol/graph/badge.svg?token=82JFV5AZZI)](https://codecov.io/gh/cirnetlab/cirnet-tcq-protocol)
 
 

@@ -1,4 +1,4 @@
-# Licensing — cirnet-remote
+# Licensing — cirnet-tcq-protocol
 
 The [CIRNETLAB organization licensing policy](https://github.com/cirnetlab/.github/blob/main/LICENSING.md) applies to eligible material in this repository.
 
