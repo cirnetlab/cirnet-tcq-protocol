@@ -8,7 +8,6 @@ import (
 	"io"
 	"math/rand/v2"
 	"sync"
-	"sync/atomic"
 	"testing"
 	"time"
 
@@ -341,74 +340,51 @@ func TestCancelAcceptStream(t *testing.T) {
 
 	serverConn, err := server.Accept(ctx)
 	require.NoError(t, err)
-	defer conn.CloseWithError(0, "")
+	streamCtx, stop := context.WithTimeout(t.Context(), scaleDuration(2*time.Second))
+	deadline, _ := streamCtx.Deadline()
+	var receivers sync.WaitGroup
+	defer receivers.Wait()
+	defer stop()
 
-	serverErrChan := make(chan error, 1)
-	go func() {
-		defer close(serverErrChan)
-		ctx, cancel := context.WithTimeout(context.Background(), scaleDuration(2*time.Second))
-		defer cancel()
-		ticker := time.NewTicker(5 * time.Millisecond)
-		defer ticker.Stop()
-		for range numStreams {
-			<-ticker.C
-			str, err := serverConn.OpenUniStreamSync(ctx)
-			if err != nil {
-				serverErrChan <- err
+	// Check each cancellation while the live acceptors are waiting for streams.
+	// An already queued stream can be accepted even with a canceled context.
+	for range numStreams {
+		receivers.Go(func() {
+			str, err := conn.AcceptUniStream(streamCtx)
+			if !assert.NoError(t, err) {
 				return
 			}
-			if _, err := str.Write(PRData); err != nil {
-				serverErrChan <- err
+			if !assert.NoError(t, str.SetReadDeadline(deadline)) {
 				return
 			}
-			str.Close()
-		}
-	}()
-
-	var numToAccept int
-	var counter atomic.Int32
-	var wg sync.WaitGroup
-	wg.Add(numStreams)
-	for numToAccept < numStreams {
-		ctx, cancel := context.WithCancel(context.Background())
-		// cancel accepting half of the streams
-		if rand.Int()%2 == 0 {
-			cancel()
-		} else {
-			numToAccept++
-			defer cancel()
-		}
-
-		go func() {
-			str, err := conn.AcceptUniStream(ctx)
-			if err != nil {
-				if errors.Is(err, context.Canceled) {
-					counter.Add(1)
-				}
-				return
+			data, err := io.ReadAll(str)
+			if assert.NoError(t, err) {
+				assert.True(t, bytes.Equal(data, PRData), "received data mismatch")
 			}
-			go func() {
-				data, err := io.ReadAll(str)
-				if err != nil {
-					t.Errorf("ReadAll failed: %v", err)
-					return
-				}
-				if !bytes.Equal(data, PRData) {
-					t.Errorf("received data mismatch")
-					return
-				}
-				wg.Done()
-			}()
-		}()
+		})
+
+		cancelCtx, cancel := context.WithCancel(streamCtx)
+		cancel()
+		str, err := conn.AcceptUniStream(cancelCtx)
+		require.ErrorIs(t, err, context.Canceled)
+		require.Nil(t, str)
 	}
-	wg.Wait()
 
-	count := counter.Load()
-	t.Logf("canceled AcceptStream %d times", count)
-	require.Greater(t, count, int32(numStreams/4))
+	ticker := time.NewTicker(5 * time.Millisecond)
+	defer ticker.Stop()
+	for range numStreams {
+		<-ticker.C
+		str, err := serverConn.OpenUniStreamSync(streamCtx)
+		require.NoError(t, err)
+		require.NoError(t, str.SetWriteDeadline(deadline))
+		_, err = str.Write(PRData)
+		require.NoError(t, err)
+		require.NoError(t, str.Close())
+	}
+
+	receivers.Wait()
 	require.NoError(t, conn.CloseWithError(0, ""))
 	require.NoError(t, server.Close())
-	require.NoError(t, <-serverErrChan)
 }
 
 func TestCancelOpenStreamSync(t *testing.T) {

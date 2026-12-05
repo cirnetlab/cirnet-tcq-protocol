@@ -1017,7 +1017,6 @@ func benchmarkTransportParameters(b *testing.B, withPreferredAddress bool) {
 }
 
 func FuzzTransportParameters(f *testing.F) {
-
 	savedParams := (&TransportParameters{
 		InitialMaxStreamDataBidiLocal:  1234,
 		InitialMaxStreamDataBidiRemote: 2345,

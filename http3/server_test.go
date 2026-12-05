@@ -559,7 +559,7 @@ func TestServerRequestHeaderTooLarge(t *testing.T) {
 	t.Run("custom value", func(t *testing.T) {
 		var eventRecorder events.Recorder
 		testServerRequestHeaderTooLarge(t,
-			httptest.NewRequest(http.MethodGet, "https://www.example.com", nil),
+			httptest.NewRequest(http.MethodGet, "https://a.test", nil),
 			20,
 			&eventRecorder,
 		)

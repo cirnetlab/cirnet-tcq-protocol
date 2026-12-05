@@ -583,7 +583,6 @@ func (discardLogger) Infof(string, ...any)           {}
 func (discardLogger) Debugf(string, ...any)          {}
 
 func FuzzHeaderParser(f *testing.F) {
-
 	addLongHeader := func(hdr *ExtendedHeader) {
 		b, err := hdr.Append(nil, hdr.Version)
 		require.NoError(f, err)

@@ -923,7 +923,6 @@ func BenchmarkRequestFromHeaderFields(b *testing.B) {
 }
 
 func FuzzHeaderParsing(f *testing.F) {
-
 	for _, s := range [][]qpack.HeaderField{
 		{ // GET request
 			{Name: ":method", Value: "GET"},

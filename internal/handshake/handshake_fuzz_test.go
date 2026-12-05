@@ -75,7 +75,6 @@ var fuzzSessionTicketKey = [32]byte{
 }
 
 func FuzzHandshake(f *testing.F) {
-
 	f.Add(
 		uint8(0),    // cipherSuite
 		uint8(0),    // clientAuth

@@ -858,7 +858,6 @@ func benchmarkFrames(b *testing.B, frames ...Frame) {
 }
 
 func FuzzFrames(f *testing.F) {
-
 	const version = protocol.Version1
 
 	for _, s := range []struct {

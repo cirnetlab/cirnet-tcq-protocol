@@ -487,7 +487,6 @@ func TestParserPriorityUpdateFrame(t *testing.T) {
 }
 
 func FuzzFrameParser(f *testing.F) {
-
 	frames := []interface{ Append([]byte) []byte }{
 		&dataFrame{Length: 5},
 		&headersFrame{Length: 3},
