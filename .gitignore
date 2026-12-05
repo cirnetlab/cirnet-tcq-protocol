@@ -1,20 +1,49 @@
-debug
-debug.test
-main
+# ============================================================
+# CIRNET TCQ Protocol
+# ============================================================
+
+# Local executables
+/debug
+/debug.exe
+/main
+/main.exe
+/udp.test
+
+# Go test binaries
+*.test
+*.test.exe
+
+# Generated temporary files
 mockgen_tmp.go
+gomock_reflect_*/
+
+# QUIC traces and runtime diagnostics
 *.qtr
 *.qlog
 *.sqlog
-*.txt
 race.[0-9]*
 
-fuzzing/*/*.zip
-fuzzing/*/coverprofile
-fuzzing/*/crashers
-fuzzing/*/sonarprofile
-fuzzing/*/suppressions
-fuzzing/*/corpus/
+# Code coverage
+/coverage.txt
+/coverage-root.txt
+/coverage.out
+*.coverprofile
 
-**/testdata/fuzz/
+# Test reports
+/report*.xml
 
-gomock_reflect_*/
+# Fuzzing logs
+/fuzz-logs/
+
+# Local profiling outputs
+*.prof
+*.pprof
+
+# Local build output
+/build/
+/dist/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

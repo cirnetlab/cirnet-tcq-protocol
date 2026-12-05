@@ -1,9 +1,13 @@
+name: Cross Compilation
+
 on:
   push:
-    branches: [ master, "release-*" ]
+    branches: [master, "release-*"]
   pull_request:
+  workflow_dispatch:
 
-permissions: read-all
+permissions:
+  contents: read
 
 # On PRs, a new push cancels outdated runs.
 # Other runs use the run ID as the group, so they never wait for or cancel each other.

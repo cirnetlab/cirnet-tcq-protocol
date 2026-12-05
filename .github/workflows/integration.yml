@@ -1,9 +1,13 @@
+name: Integration Tests
+
 on:
   push:
-    branches: [ master, "release-*" ]
+    branches: [master, "release-*"]
   pull_request:
+  workflow_dispatch:
 
-permissions: read-all
+permissions:
+  contents: read
 
 # On PRs, a new push cancels outdated runs.
 # Other runs use the run ID as the group, so they never wait for or cancel each other.
@@ -91,13 +95,17 @@ jobs:
           name: qlogs-${{ matrix.os }}-go${{ matrix.go }}-race${{ matrix.race }}
           path: integrationtests/self/*.qlog
           retention-days: 7
-      - name: Upload report to Codecov
+      - name: Upload integration report to Codecov
         if: ${{ !cancelled() && !matrix.race }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
+        env:
+          OS: ${{ matrix.os }}
+          GO: ${{ matrix.go }}
         with:
           report_type: test_results
-          name: Unit tests
-          files: report_tools.xml,report_versionnegotiation.xml,report_self.xml,report_self_v2.xml,report_self_nogso.xml,report_fips.xml
+          name: Integration tests
+          files: ${{ matrix.os == 'ubuntu' && 'report_tools.xml,report_versionnegotiation.xml,report_self.xml,report_self_v2.xml,report_self_nogso.xml,report_fips.xml' || 'report_tools.xml,report_versionnegotiation.xml,report_self.xml,report_self_v2.xml,report_fips.xml' }}
+          disable_search: true
           env_vars: OS,GO
           token: ${{ secrets.CODECOV_TOKEN }}
       - uses: ./.github/actions/go-cache-save

@@ -1,18 +1,32 @@
+
 #!/usr/bin/env bash
 
-set -e
+set -euo pipefail
 
-# delete all go-generated files (that adhere to the comment convention)
-git ls-files -z | grep --include \*.go -lrIZ "^// Code generated .* DO NOT EDIT\.$" | tr '\0' '\n' | xargs rm -f
+# Remove only tracked Go files marked as generated.
+git ls-files -z -- '*.go' |
+while IFS= read -r -d '' file; do
+    if grep -qE '^// Code generated .* DO NOT EDIT\.$' "$file"; then
+        rm -- "$file"
+    fi
+done
 
-# First regenerate internal/udp/buffers_write.go.
-# If it doesn't exist, the following mockgen calls will fail.
+# Regenerate UDP buffer code required by mock generation.
 go generate -run "buffers_write.go" ./internal/udp
-# now generate everything
+
+# Regenerate all generated sources and mocks.
 go generate ./...
 
-# Check if any files were changed
-git diff --exit-code || (
-    echo "Generated files are not up to date. Please run 'go generate ./...' and commit the changes."
+# Verify tracked generated files.
+git diff --exit-code
+
+# Detect unexpected newly generated Go files.
+untracked="$(git ls-files --others --exclude-standard -- '*.go')"
+
+if [[ -n "$untracked" ]]; then
+    echo "Unexpected generated Go files:"
+    echo "$untracked"
     exit 1
-)
+fi
+
+echo "Generated code is up to date."

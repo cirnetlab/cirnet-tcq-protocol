@@ -1,9 +1,13 @@
+name: Unit Tests
+
 on:
   push:
-    branches: [ master, "release-*" ]
+    branches: [master, "release-*"]
   pull_request:
+  workflow_dispatch:
 
-permissions: read-all
+permissions:
+  contents: read
 
 # On PRs, a new push cancels outdated runs.
 # Other runs use the run ID as the group, so they never wait for or cancel each other.
@@ -24,6 +28,9 @@ jobs:
     runs-on: ${{ fromJSON(vars[format('UNIT_RUNNER_{0}', matrix.os)] || format('"{0}-latest"', matrix.os)) }}
     name: Unit tests (${{ matrix.os}}, Go ${{ matrix.go }})
     timeout-minutes: 30
+      defaults:
+        run:
+          shell: bash
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -79,7 +86,8 @@ jobs:
           OS: ${{ matrix.os }}
           GO: ${{ matrix.go }}
         with:
-          files: coverage.txt,coverage-root.txt
+          files: ${{ matrix.os == 'ubuntu' && 'coverage.txt,coverage-root.txt' || 'coverage.txt' }}
+          disable_search: true
           env_vars: OS,GO
           token: ${{ secrets.CODECOV_TOKEN }}
       - name: Upload test report to Codecov
@@ -91,7 +99,8 @@ jobs:
         with:
           report_type: test_results
           name: Unit tests
-          files: report.xml,report_root.xml
+          files: ${{ matrix.os == 'ubuntu' && 'report.xml,report_root.xml' || 'report.xml' }}
+          disable_search: true
           env_vars: OS,GO
           token: ${{ secrets.CODECOV_TOKEN }}
       - uses: ./.github/actions/go-cache-save

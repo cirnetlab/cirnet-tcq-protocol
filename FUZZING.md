@@ -1,7 +1,5 @@
 # Fuzzing
 
-[![Documentation](https://img.shields.io/badge/OSS--Fuzz-Introspector-red?style=flat)](https://introspector.oss-fuzz.com/project-profile?project=cirnet-tcq-protocol)
-
 Update the base images:
 ```sh
 python3 infra/helper.py pull_images

@@ -1,0 +1,108 @@
+
+name: Native Fuzzing
+
+on:
+  push:
+    branches: [master, "release-*"]
+  pull_request:
+  schedule:
+    - cron: "30 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fuzz-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  fuzz:
+    name: Go Native Fuzzing
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    env:
+      FUZZ_TIME: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '180s' || '30s' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: "1.27.x"
+          check-latest: true
+          cache: true
+          cache-dependency-path: go.sum
+
+      - name: Verify dependencies
+        run: go mod verify
+
+      - name: Run native fuzzing
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p fuzz-logs
+
+          targets=(
+            ".:FuzzFrameSorter"
+            ".:FuzzFindSNI"
+            "./http3:FuzzFrameParser"
+            "./http3:FuzzHeaderParsing"
+            "./http3:FuzzParsePriority"
+            "./internal/wire:FuzzFrames"
+            "./internal/wire:FuzzHeaderParser"
+            "./internal/wire:FuzzTransportParameters"
+            "./internal/handshake:FuzzHandshake"
+            "./qlogwriter/jsontext:FuzzEncoder"
+          )
+
+          failed=0
+
+          for entry in "${targets[@]}"; do
+            package="${entry%%:*}"
+            target="${entry##*:}"
+
+            echo "::group::${package} / ${target}"
+
+            # Ensure the selected fuzz target actually exists.
+            if ! go test "$package" -list "^${target}$" \
+                | grep -x "$target"; then
+              echo "::error::Fuzz target not found: $target"
+              failed=1
+              echo "::endgroup::"
+              continue
+            fi
+
+            if ! go test "$package" \
+                -run='^$' \
+                -fuzz="^${target}$" \
+                -fuzztime="$FUZZ_TIME" \
+                -fuzzminimizetime=30s \
+                -parallel=2 \
+                -timeout=5m \
+                2>&1 | tee "fuzz-logs/${target}.log"; then
+              echo "::error::Fuzzing failed: $target"
+              failed=1
+            fi
+
+            echo "::endgroup::"
+          done
+
+          exit "$failed"
+
+      - name: Upload fuzz failure artifacts
+        if: ${{ failure() && !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: tcq-fuzz-failures
+          path: |
+            fuzz-logs/
+            **/testdata/fuzz/**
+          if-no-files-found: warn
+          retention-days: 14
