@@ -1,25 +1,30 @@
-
-name: Benchmarks
+name: CodSpeed
 
 on:
+  push:
+    branches: [master]
+  pull_request:
+  # Lets CodSpeed trigger runs on older commits to build initial history.
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# On PRs, a new push cancels outdated runs.
+# Other runs use the run ID as the group, so they never wait for or cancel each other.
 concurrency:
-  group: codspeed-${{ github.ref }}
-  cancel-in-progress: false
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   benchmarks:
     name: TCQ Performance Benchmarks
     runs-on: codspeed-macro
-    timeout-minutes: 180
+    timeout-minutes: 60
 
     permissions:
       contents: read
-      id-token: write
+      id-token: write # OIDC authentication with CodSpeed
 
     steps:
       - name: Checkout repository
@@ -35,7 +40,7 @@ jobs:
           cache: false
 
       - name: Run performance benchmarks
-        uses: CodSpeedHQ/action@b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c
+        uses: CodSpeedHQ/action@ca909ca8b60401c041f627a1d9117aa90dce9524 # v5.8.1
         with:
           mode: walltime
-          run: go test -run=^$ -bench=. ./integrationtests/self
+          run: go test -bench=. ./...
